@@ -10,4 +10,15 @@ describe('AppComponent', () => {
 
     expect((fixture.nativeElement as HTMLElement).querySelector('sui-theme-toggle')).not.toBeNull();
   });
+
+  it('renders the routed page inside a single main landmark, with the theme toggle outside it', async () => {
+    TestBed.configureTestingModule({ providers: [provideRouter([])] });
+    const fixture = TestBed.createComponent(AppComponent);
+    await fixture.whenStable();
+
+    const element: HTMLElement = fixture.nativeElement as HTMLElement;
+    expect(element.querySelectorAll('main')).toHaveLength(1);
+    expect(element.querySelector('main router-outlet')).not.toBeNull();
+    expect(element.querySelector('main sui-theme-toggle')).toBeNull();
+  });
 });
