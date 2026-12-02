@@ -1,0 +1,19 @@
+<button (click)="onClick($event)" [attr.aria-busy]="isLoading() ? 'true' : null" [attr.aria-label]="ariaLabelAttr()"
+        [class]="classes()" [disabled]="disabled()" [type]="type()">
+  <span class="sui-button__content">
+    @if (iconStart(); as icon) {
+      <sui-icon [name]="icon" [size]="iconSize()" />
+    }
+    @if (hasText()) {
+      <span class="sui-button__label">{{ label() }}</span>
+    }
+    @if (iconEnd(); as icon) {
+      <sui-icon [name]="icon" [size]="iconSize()" />
+    }
+  </span>
+  @if (isLoading()) {
+    <span aria-hidden="true" class="sui-button__spinner"></span>
+  }
+</button>
+
+<span class="sui-button__status" role="status">{{ announcement() }}</span>

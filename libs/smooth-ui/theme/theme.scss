@@ -150,6 +150,9 @@
   --sui-font-sans: 'Inter', 'Inter var', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --sui-font-mono: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
+  /* Font weight */
+  --sui-font-weight-medium: 500;
+
   /* Breakpoints (min-width). Cannot be used inside @media conditions —
      read from JS or mirror the value as a literal in media queries. */
   --sui-breakpoint-sm: 640px;

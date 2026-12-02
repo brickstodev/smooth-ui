@@ -1,0 +1,239 @@
+:host {
+  display: inline-flex;
+  max-inline-size: 100%;
+  vertical-align: middle;
+  // The rounded corners leave host area outside the button; clicks there must not reach the app's (click).
+  pointer-events: none;
+}
+
+:host(.sui-button--full-width) {
+  display: flex;
+}
+
+.sui-button {
+  --_border: transparent;
+  --_shadow: none;
+  --_spinner: var(--sui-color-text-secondary);
+  --_shift: 0.5px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  min-block-size: var(--_height);
+  padding-block: var(--sui-spacing-4);
+  padding-inline: var(--_padding);
+  border: var(--sui-border-width-thin) solid var(--_border);
+  border-radius: var(--_radius);
+  background-color: var(--_bg);
+  color: var(--_fg);
+  box-shadow: var(--_shadow);
+  font-family: inherit;
+  font-size: var(--_font-size);
+  font-weight: var(--sui-font-weight-medium);
+  line-height: var(--sui-line-height-tight);
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: break-word;
+  user-select: none;
+  pointer-events: auto;
+  cursor: pointer;
+  transition: var(--sui-duration-fast) var(--sui-ease-smooth);
+
+  &--sm {
+    --_height: var(--sui-size-control-sm);
+    --_font-size: var(--sui-font-size-xs);
+    --_padding: var(--sui-spacing-12);
+    --_gap: var(--sui-spacing-6);
+    --_radius: var(--sui-radius-sm);
+  }
+
+  &--md {
+    --_height: var(--sui-size-control-md);
+    --_font-size: var(--sui-font-size-sm);
+    --_padding: var(--sui-spacing-16);
+    --_gap: var(--sui-spacing-8);
+    --_radius: var(--sui-radius-md);
+  }
+
+  &--lg {
+    --_height: var(--sui-size-control-lg);
+    --_font-size: var(--sui-font-size-md);
+    --_padding: var(--sui-spacing-20);
+    --_gap: var(--sui-spacing-8);
+    --_radius: var(--sui-radius-lg);
+  }
+
+  &--pill {
+    --_radius: var(--sui-radius-full);
+  }
+
+  &--flat {
+    --_radius: var(--sui-radius-none);
+  }
+
+  &--primary {
+    --_bg: var(--sui-color-accent-solid);
+    --_fg: var(--sui-color-accent-on-solid);
+    --_shadow: var(--sui-elevation-xs);
+    --_bg-hover: var(--sui-color-accent-solid-hover);
+    --_shadow-hover: var(--sui-elevation-sm);
+    --_bg-active: var(--sui-color-accent-solid-active);
+    --_spinner: var(--_fg);
+  }
+
+  &--secondary {
+    --_bg: var(--sui-color-bg-surface);
+    --_fg: var(--sui-color-text-primary);
+    --_border: var(--sui-color-border-default);
+    --_shadow: var(--sui-elevation-xs);
+    --_bg-hover: var(--sui-color-bg-subtle);
+    --_border-hover: var(--sui-color-border-strong);
+    --_bg-active: var(--sui-color-bg-muted);
+  }
+
+  &--tonal {
+    --_bg: var(--sui-color-accent-soft);
+    --_fg: var(--sui-color-accent-text);
+    --_bg-hover: var(--sui-color-accent-soft-hover);
+    --_fg-hover: var(--sui-color-accent-solid-hover);
+  }
+
+  &--outline {
+    --_bg: transparent;
+    --_fg: var(--sui-color-accent-text);
+    --_border: var(--sui-color-accent-border);
+    --_bg-hover: var(--sui-color-accent-soft);
+    --_border-hover: var(--sui-color-accent-solid);
+    --_bg-active: var(--sui-color-accent-soft-hover);
+    --_fg-active: var(--sui-color-accent-solid-hover);
+  }
+
+  &--ghost {
+    --_bg: transparent;
+    --_fg: var(--sui-color-text-secondary);
+    --_bg-hover: var(--sui-color-bg-subtle);
+    --_fg-hover: var(--sui-color-text-primary);
+    --_bg-active: var(--sui-color-bg-muted);
+    --_shift: 0;
+  }
+
+  &--danger {
+    --_bg: var(--sui-color-danger-solid);
+    --_fg: var(--sui-color-danger-on-solid);
+    --_shadow: var(--sui-elevation-xs);
+    --_bg-hover: var(--sui-color-danger-solid-hover);
+    --_spinner: var(--_fg);
+  }
+
+  &:not(:disabled, .sui-button--loading) {
+    &:hover {
+      background-color: var(--_bg-hover, var(--_bg));
+      color: var(--_fg-hover, var(--_fg));
+      border-color: var(--_border-hover, var(--_border));
+      box-shadow: var(--_shadow-hover, var(--_shadow));
+    }
+
+    &:active {
+      background-color: var(--_bg-active, var(--_bg-hover, var(--_bg)));
+      color: var(--_fg-active, var(--_fg-hover, var(--_fg)));
+      box-shadow: none;
+      transform: translateY(var(--_shift));
+    }
+  }
+
+  &:focus-visible {
+    outline: var(--sui-border-width-focus) solid var(--sui-color-accent-ring);
+    outline-offset: var(--sui-border-width-focus);
+  }
+
+  &:disabled {
+    background-color: var(--sui-color-state-disabled-bg);
+    color: var(--sui-color-text-disabled);
+    border-color: var(--sui-color-state-disabled-border);
+    box-shadow: none;
+    cursor: not-allowed;
+  }
+
+  &__content {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--_gap);
+    min-inline-size: 0;
+  }
+
+  &--loading &__content {
+    opacity: 0;
+  }
+
+  &__spinner {
+    position: absolute;
+    inset: 0;
+    box-sizing: border-box;
+    inline-size: var(--sui-size-icon-sm);
+    block-size: var(--sui-size-icon-sm);
+    margin: auto;
+    border: var(--sui-border-width-thick) solid currentColor;
+    border-block-start-color: transparent;
+    border-radius: var(--sui-radius-full);
+    color: var(--_spinner);
+    animation: sui-button-spin 0.7s linear infinite;
+  }
+
+  // The media queries stay after __spinner: same specificity, so they must come later to win.
+  @media (prefers-reduced-motion: reduce) {
+    &:not(:disabled, .sui-button--loading):active {
+      transform: none;
+    }
+
+    &__spinner {
+      animation: sui-button-pulse 1.4s ease-in-out infinite alternate;
+    }
+  }
+
+  @media (forced-colors: active) {
+    --_border: ButtonText;
+
+    &:focus-visible {
+      outline-color: Highlight;
+    }
+
+    &__spinner {
+      border-color: ButtonText;
+      border-block-start-color: ButtonFace;
+    }
+
+    &:disabled {
+      color: GrayText;
+      border-color: GrayText;
+    }
+  }
+}
+
+.sui-button__status {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@keyframes sui-button-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes sui-button-pulse {
+  from {
+    opacity: 1;
+  }
+  // 0.72 is the lowest opacity that keeps >= 3:1 on every variant (light tonal); rounded up to 0.8.
+  to {
+    opacity: 0.8;
+  }
+}

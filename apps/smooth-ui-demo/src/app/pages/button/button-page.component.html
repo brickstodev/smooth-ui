@@ -1,0 +1,58 @@
+<h1>Button</h1>
+
+<section aria-labelledby="buttons-variants">
+  <h2 id="buttons-variants">Variants</h2>
+  <ul>
+    @for (variant of variants; track variant) {
+      <li>
+        <sui-button [variant]="variant" [label]="variant" />
+        <sui-button [variant]="variant" label="Disabled" disabled />
+        <sui-button [variant]="variant" label="Loading" loading />
+      </li>
+    }
+  </ul>
+</section>
+
+<section aria-labelledby="buttons-sizes">
+  <h2 id="buttons-sizes">Sizes</h2>
+  <ul>
+    @for (size of sizes; track size) {
+      <li><sui-button [size]="size" [label]="size" /></li>
+    }
+  </ul>
+</section>
+
+<section aria-labelledby="buttons-icons">
+  <h2 id="buttons-icons">Icons</h2>
+  <ul>
+    <li><sui-button iconStart="plus" label="Add item" /></li>
+    <li><sui-button iconEnd="arrow-right" variant="secondary" label="Next" /></li>
+  </ul>
+</section>
+
+<section aria-labelledby="buttons-shapes">
+  <h2 id="buttons-shapes">Shapes</h2>
+  <ul>
+    @for (shape of shapes; track shape) {
+      <li><sui-button [shape]="shape" [label]="shape" /></li>
+    }
+  </ul>
+</section>
+
+<section aria-labelledby="buttons-full-width">
+  <h2 id="buttons-full-width">Full width</h2>
+  <sui-button label="Full width" fullWidth />
+</section>
+
+<section aria-labelledby="buttons-form">
+  <h2 id="buttons-form">In a form</h2>
+  <form method="dialog" (submit)="onSubmit()">
+    <label for="newsletter-email">Email</label>
+    <input id="newsletter-email" type="email" [formField]="newsletter.email" />
+    <div class="actions">
+      <sui-button type="submit" label="Send" [loading]="sending()" loadingLabel="Sending" />
+      <sui-button variant="outline" label="Finish" (click)="sending.set(false)" />
+    </div>
+    <output>Submissions: {{ submissions() }}</output>
+  </form>
+</section>
