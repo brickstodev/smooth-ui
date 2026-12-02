@@ -1,5 +1,4 @@
-<button (click)="onClick($event)" [attr.aria-busy]="isLoading() ? 'true' : null" [attr.aria-label]="ariaLabelAttr()"
-        [class]="classes()" [disabled]="disabled()" [type]="type()">
+<button (click)="onClick($event)" [attr.aria-busy]="isLoading() ? 'true' : null" [attr.aria-label]="ariaLabelAttr()" [class]="classes()" [disabled]="disabled()" [type]="type()">
   <span class="sui-button__content">
     @if (iconStart(); as icon) {
       <sui-icon [name]="icon" [size]="iconSize()" />
