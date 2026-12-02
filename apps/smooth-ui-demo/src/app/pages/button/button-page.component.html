@@ -53,6 +53,7 @@
       <sui-button type="submit" label="Send" [loading]="sending()" loadingLabel="Sending" />
       <sui-button variant="outline" label="Finish" (click)="sending.set(false)" />
     </div>
+
     <output>Submissions: {{ submissions() }}</output>
   </form>
 </section>

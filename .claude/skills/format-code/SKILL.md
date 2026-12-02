@@ -5,7 +5,7 @@ description: Formatea el código fuente de este workspace con Prettier a través
 
 # Formatear código
 
-Prettier 3 es el único formateador. Su configuración está en `.prettierrc` (`singleQuote: true`, `printWidth: 150`) y `.prettierignore`; nunca repitas ni sobrescribas esas opciones en línea, y nunca formatees a mano código que gestiona Prettier.
+Prettier 3 es el único formateador. Su configuración está en `.prettierrc` (`singleQuote: true`, `printWidth: 200`) y `.prettierignore`; nunca repitas ni sobrescribas esas opciones en línea, y nunca formatees a mano código que gestiona Prettier.
 
 ## Pasos
 

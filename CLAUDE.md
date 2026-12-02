@@ -41,8 +41,9 @@ pnpm nx run @org/source:local-registry
 
 - **Prefijo de selector**: `sui` en la librería, `app` en la demo (lo exige ESLint)
 - **Plantillas siempre en `.html` aparte** (`templateUrl`), aunque sean cortas: la lógica en `.ts` y la vista en `.html`; nunca `template` inline
+- **Plantillas**: una línea en blanco tras cerrar cada bloque (`</elemento>`, `}` de `@if`/`@for`/`@switch`/`@case`) cuando le sigue otro elemento o bloque hermano
 - **Inputs basados en signals** (`input()`, `output()`, `computed()`), no `@Input`/`@Output`
-- **Estilos**: SCSS; Prettier con `singleQuote: true`, `printWidth: 150`
+- **Estilos**: SCSS; Prettier con `singleQuote: true`, `printWidth: 200`
 - **Angular estricto**: `strictTemplates`, `strictInjectionParameters`, `strictInputAccessModifiers`
 - **tsconfig de la librería**: `moduleResolution: "bundler"`, `module: "preserve"`, `experimentalDecorators: true`
 

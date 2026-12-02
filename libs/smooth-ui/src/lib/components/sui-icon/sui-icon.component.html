@@ -5,9 +5,11 @@
         @case ('path') {
           <path [attr.d]="shape.d" />
         }
+
         @case ('circle') {
           <circle [attr.cx]="shape.cx" [attr.cy]="shape.cy" [attr.r]="shape.r" />
         }
+
         @case ('rect') {
           <rect [attr.x]="shape.x" [attr.y]="shape.y" [attr.width]="shape.width" [attr.height]="shape.height" [attr.rx]="shape.rx" />
         }
