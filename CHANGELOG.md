@@ -1,3 +1,14 @@
+## 0.3.0 (2026-12-02)
+
+### 🚀 Features
+
+- **smooth-ui:** add 35 new icons to sui-icon ([f05b8e4](https://github.com/brickstodev/smooth-ui/commit/f05b8e4))
+- **smooth-ui:** add sui-button component ([d23ad5a](https://github.com/brickstodev/smooth-ui/commit/d23ad5a))
+
+### ❤️ Thank You
+
+- brickstodev
+
 ## 0.2.0 (2026-11-27)
 
 ### 🚀 Features
